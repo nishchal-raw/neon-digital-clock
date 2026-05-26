@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Neon Digital Clock</title>
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:black;
+font-family:Arial;
+}
+
+.clock{
+font-size:80px;
+color:#bb00ff;
+text-shadow:0 0 20px #bb00ff,
+0 0 40px #bb00ff;
+border:3px solid #bb00ff;
+padding:30px 60px;
+border-radius:20px;
+box-shadow:0 0 30px #bb00ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="clock" id="clock">
+00:00:00
+</div>
+
+<script>
+
+function updateClock(){
+
+let now = new Date();
+
+let hours = String(now.getHours()).padStart(2,'0');
+let minutes = String(now.getMinutes()).padStart(2,'0');
+let seconds = String(now.getSeconds()).padStart(2,'0');
+
+document.getElementById("clock").innerHTML =
+hours + ":" + minutes + ":" + seconds;
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+
+</body>
+</html>
